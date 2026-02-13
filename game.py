@@ -16,20 +16,21 @@ def main(page: ft.Page):
     def jogar(e):
         imagem_selecionada = e.control.content.value
         if imagem_selecionada == imagem_correta:
-            e.control.bgcolor = ft.Colors.GREEN_200
+            e.control.bgcolor = ft.Colors.BLUE_200
             e.control.image.opacity = 0.3
-            e.control.content.value = "❤️"
+            e.control.content.value = "😁👍"
             e.control.content.size = 40
             mensagem.value = "Parabéns! Você acertou."
         else:
-            e.control.bgcolor = ft.Colors.RED_200
+            e.control.bgcolor = ft.Colors.YELLOW_200
             e.control.image.opacity = 0.3
-            e.control.content.value = "🙁"
+            e.control.content.value = "😒"
             e.control.content.size = 40
             mensagem.value = f"Ops! Não é o {imagem_correta}. Tente de novo."
         
         container_cassio.on_click = None
         container_yan.on_click = None
+        container_jonh.on_click = None
 
         btn_jogar_novamente.visible = True
 
@@ -49,6 +50,11 @@ def main(page: ft.Page):
         container_yan.on_click = jogar
         container_yan.content.size = 0
         container_yan.content.value = "yan"
+
+        container_jonh.image.opacity = 1.0
+        container_jonh.on_click = jogar
+        container_jonh.content.size = 0
+        container_jonh.content.value = "jonh"
         
         page.update()
 
@@ -91,6 +97,25 @@ def main(page: ft.Page):
         ink=True,
         on_click=jogar
     )
+    # CONTAINER JONH CRIMBER
+    container_jonh = ft.Container(
+        content=ft.Text(
+            "jonh",
+            size=0
+        ),
+        image=ft.DecorationImage(
+            src="imagens/jonh.png",
+            fit=ft.BoxFit.COVER
+        ),
+        width=120,
+        height=120,
+        margin=10,
+        bgcolor=ft.Colors.GREY_200,
+        border_radius=10,
+        alignment=ft.Alignment(0, 0),
+        ink=True,
+        on_click=jogar
+    )
 
     # Botão "Jogar Novamente"
     btn_jogar_novamente = ft.Button(
@@ -111,7 +136,8 @@ def main(page: ft.Page):
                 ft.Row(
                     [
                         container_cassio,
-                        container_yan
+                        container_yan,
+                        container_jonh
                     ],
                     alignment=ft.MainAxisAlignment.CENTER
                 ),
