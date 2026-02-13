@@ -2,7 +2,7 @@ import flet as ft
 
 def main(page: ft.Page):
     # Variável com a imagem certa
-    imagem_correta = "cassio dias barbosa"
+    imagem_correta = "cassio"
     
     # Texto para feedback
     mensagem = ft.Text(
